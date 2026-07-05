@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    <nav class="meal-nav">
+    <a href="breakfast.html">Breakfast</a>
+    <a href="lunch.html">Lunch</a>
+    <a href="dinner.html">Dinner</a>
+    <a herf="menu.html">Dashboard</a>
+</nav>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:#f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu{
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            flex-wrap:wrap;
+            margin-top:80px;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            border-radius:15px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+            text-align:center;
+            width:220px;
+        }
+
+        .card img{
+            width:200px;
+            height:150px;
+            object-fit:cover;
+            border-radius:12px;
+        }
+
+        .price{
+            font-size:22px;
+            font-weight:bold;
+            color:green;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu">
+        <div class="card">
+            
+            <img src="c:\projects\soup.jpg">
+            <p class="name"><em>Latintil Soup</em></p>
+            
+            <p class="price">৳380</p>
+           
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\chicken.jpg">
+            <p class="name">Chiken Tikka Masala</p>
+            <p class="price">450</p>
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\download.jpg">
+            <p class="name">Matar Paneer</p>
+            <p class="price">500</p>
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\images.jpg">
+            <p class="name">Rice</p>
+            <p class="price">৳270</p>
+        </div>
+    </div>
+
+</body>
+</html>

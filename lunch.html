@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            background:#f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu{
+            display:flex;
+            justify-content:center;
+            gap:25px;
+            flex-wrap:wrap;
+            margin-top:80px;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            border-radius:15px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+            text-align:center;
+            width:220px;
+        }
+
+        .card img{
+            width:200px;
+            height:150px;
+            object-fit:cover;
+            border-radius:12px;
+        }
+
+        .price{
+            font-size:22px;
+            font-weight:bold;
+            color:green;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="meal-nav">
+    <a href="breakfast.html">Breakfast</a>
+    <a href="lunch.html">Lunch</a>
+    <a href="dinner.html">Dinner</a>
+    <a herf="menu.html">Dashboard</a>
+</nav>
+
+    <div class="menu">
+        <div class="card">
+            <img src="c:\projects\biryani.jpg">
+            <p class="name">Biryani
+                <br>
+            <select name="Biryani">
+                <option>Chicken Biryani<br>
+                    <p class="price">200</p></option>
+                
+                <option>Kacchi<br>
+                <p class="price">400</p>
+                </option>
+                <option>Tehari
+                <p class="price">250</p>
+                </option>
+                </select>
+                </p>
+                <p class="price">200-400</p>
+           
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\lunch.jpg">
+            <p class="name">plater</p>
+            <p class="price">250</p>
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\unnamed.jpg">
+            <p class="name">Large plater</p>
+            <p class="price">৳579</p>
+        </div>
+
+        <div class="card">
+            <img src="c:\projects\bangali ana.jpg">
+            <p class="name">Bangali Ana</p>
+            <p class="price">৳200</p>
+        </div>
+    </div>
+
+</body>
+</html>
