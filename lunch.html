@@ -3,6 +3,25 @@
 <head>
     <title>Food Menu</title>
     <style>
+        .meal-nav{
+    background:#222;
+    padding:18px;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+.meal-nav a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+.meal-nav a:hover{
+    color:#FFD700;
+    transform:translateY(-3px);
+}
         body{
             margin:0;
             padding:0;
@@ -40,6 +59,129 @@
             color:green;
             margin-top:10px;
         }
+        /* 3D Perspective */
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:80px;
+    perspective:1000px;
+}
+        .menu{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:80px;
+    perspective:1000px;
+}
+
+/* Card Animation */
+.card{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    text-align:center;
+    width:220px;
+    transform-style:preserve-3d;
+    transition:.4s ease;
+    animation:float 4s ease-in-out infinite;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+.card img{
+    width:200px;
+    height:150px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:.4s;
+}
+
+.card:hover img{
+    transform:translateZ(40px) scale(1.08);
+}
+
+.name{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:10px;
+    transition:.4s;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:green;
+    margin-top:10px;
+    transition:.4s;
+}
+
+.card:hover .name,
+.card:hover .price{
+    transform:translateZ(25px);
+}
+
+/* Floating Animation */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* Fade Animation */
+
+.card{
+    opacity:0;
+    animation:fadeIn .8s forwards, float 4s ease-in-out infinite;
+}
+
+.card:nth-child(1){
+    animation-delay:.2s;
+}
+
+.card:nth-child(2){
+    animation-delay:.4s;
+}
+
+.card:nth-child(3){
+    animation-delay:.6s;
+}
+
+.card:nth-child(4){
+    animation-delay:.8s;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
     </style>
 </head>
 <body>
@@ -47,48 +189,70 @@
     <a href="breakfast.html">Breakfast</a>
     <a href="lunch.html">Lunch</a>
     <a href="dinner.html">Dinner</a>
-    <a herf="menu.html">Dashboard</a>
+   <a href="menu.html">Dashboard</a>
 </nav>
 
     <div class="menu">
-        <div class="card">
-            <img src="c:\projects\biryani.jpg">
-            <p class="name">Biryani
-                <br>
-            <select name="Biryani">
-                <option>Chicken Biryani<br>
-                    <p class="price">200</p></option>
-                
-                <option>Kacchi<br>
-                <p class="price">400</p>
-                </option>
-                <option>Tehari
-                <p class="price">250</p>
-                </option>
-                </select>
-                </p>
-                <p class="price">200-400</p>
-           
-        </div>
+       <div class="card">
+    <img src="biryani.jpg" alt="Biryani">
 
+    <h3>Biryani</h3>
+
+    <select id="biryani" onchange="changePrice()">
+        <option value="200">Chicken Biryani - ৳200</option>
+        <option value="400">Kacchi - ৳400</option>
+        <option value="250">Tehari - ৳250</option>
+    </select>
+
+    <p class="price" id="price">৳200</p>
+</div>
         <div class="card">
-            <img src="c:\projects\lunch.jpg">
+            <img src="lunch.jpg">
             <p class="name">plater</p>
             <p class="price">250</p>
         </div>
 
         <div class="card">
-            <img src="c:\projects\unnamed.jpg">
+            <img src="big plater.avif">
             <p class="name">Large plater</p>
             <p class="price">৳579</p>
         </div>
 
         <div class="card">
-            <img src="c:\projects\bangali ana.jpg">
+            <img src="bangali ana.jpg">
             <p class="name">Bangali Ana</p>
             <p class="price">৳200</p>
         </div>
     </div>
+    <script>
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = (x - rect.width/2) / 12;
+        const rotateX = -(y - rect.height/2) / 12;
+
+        card.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.06)`;
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform =
+        "rotateX(0deg) rotateY(0deg) scale(1)";
+
+    });
+
+});
+</script>
 
 </body>
 </html>

@@ -1,100 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pitzah</title>
-</head>
-<body>
-    <header>
-      <nav class="navbar">
-    <a href="menu.html">Dashboard</a>
-    <a href="signin.html">Sign In</a>
-    <a href="dignup.html">Sign Up</a>
-</nav>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pitzah Restaurant</title>
 
 <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1d4ed8,#06b6d4);
+    color:white;
+    min-height:100vh;
+}
+
+/* ---------- Navigation ---------- */
+
 .navbar{
-    background-color: #222;   /* nav background */
-    padding: 15px;
-    text-align: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    padding:20px;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(12px);
+    position:sticky;
+    top:0;
 }
 
 .navbar a{
-    color: white;             /* text color */
-    text-decoration: none;
-    background: blue;
-    padding: 10px 20px;
-    margin: 5px;
-    border-radius: 8px;
+    text-decoration:none;
+    color:white;
+    background:#2563eb;
+    padding:12px 25px;
+    border-radius:10px;
+    transition:.3s;
+    font-weight:bold;
 }
 
 .navbar a:hover{
-    background: darkblue;
-}
-</style>
-
-<h1 class="title">Pitzah</h1>
-<p style="text-align: center;">
-    <strong><em><h3>Wllcome TO Pitzah <br> here you find all taste </h3></em></strong>
-</p>
-<hr>
-<h4 class="meal-title">What type of meal do you want?</h4>
-
-<nav class="meal-nav">
-    <a href="breakfast.html">Breakfast</a>
-    <a href="lunch.html">Lunch</a>
-    <a href="dinner.html">Dinner</a>
-
-</nav>
-
-<style>
-body{
-    background-color: darkblue;
-    color: white;
-    text-align: center;
+    background:#ff9800;
+    transform:translateY(-4px);
 }
 
-.title{
-    font-size: 60px;
-    margin-top: 30px;
+/* ---------- Hero ---------- */
+
+.hero{
+    text-align:center;
+    margin-top:70px;
+    animation:fade 1s ease;
 }
 
-.meal-title{
-    margin-top: 40px;
-    font-size: 25px;
+.hero h1{
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+.hero h3{
+    font-size:28px;
+    font-weight:normal;
+    line-height:1.5;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+}
+
+/* ---------- Meals ---------- */
+
+.section-title{
+    text-align:center;
+    margin-top:70px;
+    font-size:35px;
 }
 
 .meal-nav{
-    margin-top: 20px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:35px;
 }
 
 .meal-nav a{
-    text-decoration: none;
-    background: black;
-    color: white;
-    padding: 12px 25px;
-    margin: 10px;
-    border-radius: 8px;
-    display: inline-block;
+    width:220px;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    padding:18px;
+    border-radius:15px;
+    font-size:22px;
+    transition:.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
 }
-</style>
-<h4>Wish You  a happy meal </h4>
-<footer style="background:#222; color:white; padding:20px; margin-top:50px;">
-    
-    <h3>About Us</h3>
-    
-    <ul style="list-style-type:square;">
-        <li>Fresh Food</li>
-        <li>Best Quality</li>
-        <li>Fast Delivery</li>
-        <li>Affordable Price</li>
-    </ul>
 
-    <p><strong>Address:</strong> Chandpur, Guakhola</p>
+.meal-nav a:hover{
+    transform:translateY(-10px) scale(1.05);
+    background:#ff9800;
+}
+
+/* ---------- About ---------- */
+
+.about{
+    text-align:center;
+    margin-top:70px;
+    padding:0 20px;
+}
+
+.about h2{
+    margin-bottom:15px;
+}
+
+.about p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+}
+
+/* ---------- Footer ---------- */
+
+footer{
+    margin-top:80px;
+    background:#111827;
+    padding:35px;
+    text-align:center;
+}
+
+footer ul{
+    list-style:none;
+    margin:20px 0;
+}
+
+footer li{
+    margin:8px 0;
+}
+
+/* ---------- Animation ---------- */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero h3{
+    font-size:22px;
+}
+
+.navbar{
+    flex-wrap:wrap;
+}
+
+.meal-nav a{
+    width:90%;
+}
+
+}
+/* ================= Loader ================= */
+
+#loader{
+    position:fixed;
+    inset:0;
+    background:#0f172a;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:opacity .8s ease;
+}
+
+.spinner{
+
+    width:90px;
+    height:90px;
+
+    border:8px solid rgba(255,255,255,.2);
+    border-top:8px solid #ff9800;
+
+    border-radius:50%;
+
+    animation:spin 1s linear infinite;
+}
+
+#loader h2{
+    color:white;
+    margin-top:25px;
+    letter-spacing:2px;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* =============== Scroll Animation ============== */
+
+.hidden{
+
+    opacity:0;
+    transform:translateY(80px);
+
+    transition:all 1s ease;
+
+}
+
+.show{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+</style>
+
+</head>
+<body>
+    <div id="loader">
+    <div class="spinner"></div>
+    <h2>🍕 Loading Pitzah...</h2>
+</div>
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+<a href="menu.html">Dashboard</a>
+
+<a href="signin.html">Sign In</a>
+
+<a href="signup.html">Sign Up</a>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<h1>🍕 Pitzah</h1>
+
+<h3>
+Welcome to Pitzah Restaurant
+<br>
+Where Every Bite is Full of Taste!
+</h3>
+
+<p>
+Fresh Food • Best Quality • Fast Delivery • Affordable Price
+</p>
+
+</section>
+
+<!-- Meal Section -->
+
+<h2 class="section-title">
+Choose Your Meal
+</h2>
+
+<div class="meal-nav">
+
+<a href="breakfast.html">
+🍳 Breakfast
+</a>
+
+<a href="lunch.html">
+🍛 Lunch
+</a>
+
+<a href="dinner.html">
+🍽️ Dinner
+</a>
+
+</div>
+
+<!-- About -->
+
+<section class="about">
+
+<h2>About Us</h2>
+
+<p>
+
+Welcome to Pitzah Restaurant.
+
+We prepare every meal using fresh ingredients and high-quality recipes.
+
+Our goal is to serve delicious food with excellent customer service at affordable prices.
+
+</p>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<h2>Why Choose Us?</h2>
+
+<ul>
+
+<li>✅ Fresh Ingredients</li>
+
+<li>✅ Best Quality Food</li>
+
+<li>✅ Fast Delivery</li>
+
+<li>✅ Affordable Price</li>
+
+<li>✅ Friendly Service</li>
+
+</ul>
+
+<p>
+
+📍 Address: Guakhola, Chandpur, Bangladesh
+
+</p>
+
+<br>
+
+<p>
+
+© 2026 Pitzah Restaurant. All Rights Reserved.
+
+</p>
 
 </footer>
+<script>
+    window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
 
-    </header>
+    loader.style.opacity = "0";
+
+    setTimeout(() => {
+        loader.remove();
+    }, 200);
+});
+</script>
+
 </body>
 </html>

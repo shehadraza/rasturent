@@ -1,26 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+
+
+</head>
+<body>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#3b82f6);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.navbar{
+    width:100%;
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:18px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:.3s;
+}
+
+.navbar a:hover,
+.navbar .active{
+    color:#ffd700;
+}
+
+.login-box{
+    width:360px;
+    margin-top:80px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    animation:float 4s ease-in-out infinite;
+}
+
+.login-box h1{
+    color:white;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:16px;
+}
+
+.login-box button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-box button:hover{
+    background:#ff5722;
+    transform:scale(1.05);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+    </style>
+
 <nav class="navbar">
     <a href="menu.html">Dashboard</a>
-    <a href="signin.html">Sign In</a>
+    <a href="signin.html" class="active">Sign In</a>
     <a href="dignup.html">Sign Up</a>
 </nav>
 
+<div class="login-box">
 
+<h1>Welcome Back 👋</h1>
 
+<form>
 
-<form style="text-align:center;">
-    <input placeholder="Enter your name" type="text">
-    <br><br>
+<input type="text" placeholder="Enter your name" required>
 
-    <input placeholder="Enter password" type="password">
-    <br><br>
+<input type="password" placeholder="Enter password" required>
 
-    <button style="
-        background-color: blue;
-        color: white;
-        padding: 10px 20px;
-        border: none;
-        border-radius: 5px;
-    ">
-        Log In
-    </button>
+<button type="submit">Log In</button>
+
 </form>
+
+</div>
+
+<script>
+    const box = document.querySelector(".login-box");
+
+box.addEventListener("mousemove", (e) => {
+
+    const rect = box.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const rotateY = (x - rect.width / 2) / 15;
+    const rotateX = -(y - rect.height / 2) / 15;
+
+    box.style.transform =
+        `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+box.addEventListener("mouseleave", () => {
+
+    box.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+});
+</script>
+
+</body>
+</html>
